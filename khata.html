@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Khata - Ibrahim Marriage Hall Management</title>
+    <meta name="description" content="Manage post-program expenses">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="css/styles.css">
+    
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon"><i class='bx bxs-castle'></i></div>
+                <h2 class="logo-text">Ibrahim<br><span>Marriage Hall</span><br><span style="font-size: 0.65rem; display:block; margin-top:0.25rem; font-weight:normal; letter-spacing: 0.5px;">Owner: Dilshad Hussain<br>Ph: 0300-8486866</span></h2>
+                <button class="menu-toggle d-mobile" id="closeSidebar"><i class='bx bx-x'></i></button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">
+                            <i class='bx bxs-dashboard nav-icon'></i>
+                            <span class="nav-text">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="bookings.html" class="nav-link">
+                            <i class='bx bxs-calendar-event nav-icon'></i>
+                            <span class="nav-text">Bookings</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="halls.html" class="nav-link">
+                            <i class='bx bxs-building-house nav-icon'></i>
+                            <span class="nav-text">Halls & Rooms</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="utensils.html" class="nav-link">
+                            <i class='bx bxs-dish nav-icon'></i>
+                            <span class="nav-text">Utensils Rent</span>
+                        </a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="khata.html" class="nav-link">
+                            <i class='bx bx-book-bookmark nav-icon'></i>
+                            <span class="nav-text">Digital Khata</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class='bx bxs-group nav-icon'></i>
+                            <span class="nav-text">Customers</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <button type="button" class="nav-link" id="openCalculatorBtn" style="border:none; cursor:pointer; width:100%; text-align:left; background:transparent;">
+                    <i class='bx bx-calculator nav-icon'></i>
+                    <span class="nav-text">Calculator</span>
+                </button>
+                <button type="button" class="nav-link" onclick="shareApp()" style="border:none; cursor:pointer; width:100%; text-align:left; background:transparent;">
+                    <i class='bx bx-share-alt nav-icon'></i>
+                    <span class="nav-text">Share App</span>
+                </button>
+                <a href="#" class="nav-link">
+                    <i class='bx bxs-cog nav-icon'></i>
+                    <span class="nav-text">Settings</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="menu-toggle" id="openSidebar"><i class='bx bx-menu'></i></button>
+                    <div class="search-bar">
+                        <i class='bx bx-search'></i>
+                        <input type="text" id="searchInput" placeholder="Search expenses by event...">
+                    </div>
+                </div>
+                
+                <div class="topbar-right">
+                    <div style="display: flex; gap: 1rem; align-items: center;">
+                        <div class="user-profile" style="padding: 0.25rem;">
+                            <div class="user-info" style="text-align: right;">
+                                <span class="user-name" style="font-size: 0.75rem;">Iilyas Pappo</span>
+                                <span class="user-role" style="font-size: 0.65rem;">Add. Manager (0302-4849842)</span>
+                            </div>
+                        </div>
+                        <div class="user-profile" style="padding: 0.25rem;">
+                            <div class="user-info" style="text-align: right;">
+                                <span class="user-name" style="font-size: 0.75rem;">Muhammad Ali</span>
+                                <span class="user-role" style="font-size: 0.65rem;">Waiter Head</span>
+                            </div>
+                        </div>
+                        <div class="user-profile" style="border-left: 1px solid var(--border-color); padding-left: 1rem;">
+                            <div class="avatar">
+                                <img src="https://ui-avatars.com/api/?name=Ahmad+Dilshad&background=d97706&color=fff" alt="Manager Avatar">
+                            </div>
+                            <div class="user-info">
+                                <span class="user-name">Ahmad Dilshad</span>
+                                <span class="user-role">Manager (0300-8439706)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Digital Khata</h1>
+                        <p class="page-subtitle">Track payments to workers, guards, and program expenses.</p>
+                    </div>
+                    <button class="btn btn-primary" id="newExpenseBtn">
+                        <i class='bx bx-plus'></i> Log Expense
+                    </button>
+                </div>
+
+                <!-- Summary Stats -->
+                <div class="khata-summary">
+                    <div class="khata-card">
+                        <div class="khata-icon icon-orange"><i class='bx bx-money-withdraw'></i></div>
+                        <div class="khata-info">
+                            <h4>Total Expenses (This Month)</h4>
+                            <div class="khata-value" id="statTotalExp">Rs. 0</div>
+                        </div>
+                    </div>
+                    <div class="khata-card">
+                        <div class="khata-icon icon-red"><i class='bx bx-user-pin'></i></div>
+                        <div class="khata-info">
+                            <h4>Worker/Guard Payments</h4>
+                            <div class="khata-value" id="statWorkerExp">Rs. 0</div>
+                        </div>
+                    </div>
+                    <div class="khata-card">
+                        <div class="khata-icon icon-blue"><i class='bx bx-calendar-event'></i></div>
+                        <div class="khata-info">
+                            <h4>Events Recorded</h4>
+                            <div class="khata-value" id="statEventCount">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Expense Records Table -->
+                <div class="card full-height-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Expense Records</h2>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Event / Program</th>
+                                        <th>Category</th>
+                                        <th>Paid To</th>
+                                        <th>Amount (Rs.)</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="khataList">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div id="emptyKhataState" class="empty-state d-none">
+                            <div class="empty-icon bg-gold-light">
+                                <i class='bx bx-book-bookmark'></i>
+                            </div>
+                            <h3>No expenses logged</h3>
+                            <p>Record your post-program expenses here to track the khata.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- New Expense Modal -->
+    <div class="modal-overlay" id="expenseModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Log Program Expense</h2>
+                <button class="icon-btn close-modal" id="closeExpenseModalBtn"><i class='bx bx-x'></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="expenseForm" class="form-grid">
+                    
+                    <div class="form-group row-full">
+                        <label for="expEvent">Program / Event Name</label>
+                        <input type="text" id="expEvent" class="form-control" required placeholder="e.g. Ali Wedding Reception">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expDate">Date</label>
+                        <input type="date" id="expDate" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="expCategory">Expense Category</label>
+                        <select id="expCategory" class="form-select" required>
+                            <option value="Workers/Waiters">Workers & Waiters</option>
+                            <option value="Guards/Security">Guards & Security</option>
+                            <option value="Setup/Decor">Setup & Decoration</option>
+                            <option value="Food/Catering">Food/Catering Items</option>
+                            <option value="Diesel/Fuel">Generator Fuel (Diesel)</option>
+                            <option value="Maintenance">Maintenance/Repair</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group row-full">
+                        <label for="expRecipient">Paid To (Individual or Team)</label>
+                        <input type="text" id="expRecipient" class="form-control" required placeholder="e.g. Muhammad Ali Head Waiter">
+                    </div>
+
+                    <div class="form-group row-full">
+                        <label for="expAmount">Amount (Rs.)</label>
+                        <input type="number" id="expAmount" class="form-control" required placeholder="e.g. 15000">
+                    </div>
+
+                    <!-- Waiter Specific Fields (Hidden by default) -->
+                    <div id="waiterFields" style="display: none; grid-column: span 2; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="expChairs">Number of Chairs</label>
+                            <input type="number" id="expChairs" class="form-control" placeholder="e.g. 500">
+                            <small style="color: var(--clr-text-muted); font-size: 0.7rem;">Rate: Rs. 20 / Chair</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="expKitchenCleaning">Kitchen Cleaning (Rs.)</label>
+                            <input type="number" id="expKitchenCleaning" class="form-control" placeholder="e.g. 1000">
+                            <small style="color: var(--clr-text-muted); font-size: 0.7rem;">Range: Rs. 100 - 3000</small>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-text" id="cancelExpenseBtn">Cancel</button>
+                <button type="submit" form="expenseForm" class="btn btn-primary" id="saveExpenseBtn">Save Record</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Calculator -->
+    <div class="calculator-modal" id="calculatorModal">
+        <div class="calc-header">
+            <span>Quick Calculator</span>
+            <button id="closeCalcBtn"><i class='bx bx-x'></i></button>
+        </div>
+        <div class="calc-display" id="calcDisplay">0</div>
+        <div class="calc-keys">
+            <button class="clear-btn" onclick="calcAction('C')">C</button>
+            <button class="operator" onclick="calcAction('/')">/</button>
+            <button class="operator" onclick="calcAction('*')">*</button>
+            <button class="operator" onclick="calcAction('-')">-</button>
+            
+            <button onclick="calcAction('7')">7</button>
+            <button onclick="calcAction('8')">8</button>
+            <button onclick="calcAction('9')">9</button>
+            <button class="operator" onclick="calcAction('+')" style="grid-row: span 2;">+</button>
+            
+            <button onclick="calcAction('4')">4</button>
+            <button onclick="calcAction('5')">5</button>
+            <button onclick="calcAction('6')">6</button>
+            
+            <button onclick="calcAction('1')">1</button>
+            <button onclick="calcAction('2')">2</button>
+            <button onclick="calcAction('3')">3</button>
+            <button class="equals" onclick="calcAction('=')" style="grid-row: span 2;">=</button>
+            
+            <button onclick="calcAction('0')" style="grid-column: span 2;">0</button>
+            <button onclick="calcAction('.')">.</button>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/app.js"></script>
+    <script src="js/khata.js"></script>
+</body>
+</html>

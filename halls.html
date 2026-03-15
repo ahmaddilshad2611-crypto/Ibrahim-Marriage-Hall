@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halls & Rooms - Ibrahim Marriage Hall Management</title>
+    <meta name="description" content="Manage halls, rooms, and facilities">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <style>
+        /* Specific styles for Halls page */
+        .halls-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .hall-card {
+            background-color: var(--clr-bg-card);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .hall-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .hall-img-wrapper {
+            height: 180px;
+            background: linear-gradient(to right bottom, var(--clr-primary), var(--clr-primary-light));
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .hall-img-wrapper i {
+            font-size: 4rem;
+            color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .hall-status {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background-color: var(--clr-success-bg);
+            color: var(--clr-success);
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 700;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .hall-status.maintenance {
+            background-color: var(--clr-warning-bg);
+            color: var(--clr-warning);
+        }
+        
+        .hall-content {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .hall-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--clr-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .hall-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-tag {
+            background-color: var(--clr-bg-app);
+            color: var(--clr-text-muted);
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        .hall-footer {
+            margin-top: auto;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .capacity-info {
+            font-weight: 600;
+            color: var(--clr-text-main);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .capacity-info i {
+            color: var(--clr-text-muted);
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon"><i class='bx bxs-castle'></i></div>
+                <h2 class="logo-text">Ibrahim<br><span>Marriage Hall</span><br><span style="font-size: 0.65rem; display:block; margin-top:0.25rem; font-weight:normal; letter-spacing: 0.5px;">Owner: Dilshad Hussain<br>Ph: 0300-8486866</span></h2>
+                <button class="menu-toggle d-mobile" id="closeSidebar"><i class='bx bx-x'></i></button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">
+                            <i class='bx bxs-dashboard nav-icon'></i>
+                            <span class="nav-text">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="bookings.html" class="nav-link">
+                            <i class='bx bxs-calendar-event nav-icon'></i>
+                            <span class="nav-text">Bookings</span>
+                        </a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="halls.html" class="nav-link">
+                            <i class='bx bxs-building-house nav-icon'></i>
+                            <span class="nav-text">Halls & Rooms</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="utensils.html" class="nav-link">
+                            <i class='bx bxs-dish nav-icon'></i>
+                            <span class="nav-text">Utensils Rent</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="khata.html" class="nav-link">
+                            <i class='bx bx-book-bookmark nav-icon'></i>
+                            <span class="nav-text">Digital Khata</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class='bx bxs-group nav-icon'></i>
+                            <span class="nav-text">Customers</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class='bx bxs-report nav-icon'></i>
+                            <span class="nav-text">Reports</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <button type="button" class="nav-link" id="openCalculatorBtn" style="border:none; cursor:pointer; width:100%; text-align:left; background:transparent;">
+                    <i class='bx bx-calculator nav-icon'></i>
+                    <span class="nav-text">Calculator</span>
+                </button>
+                <button type="button" class="nav-link" onclick="shareApp()" style="border:none; cursor:pointer; width:100%; text-align:left; background:transparent;">
+                    <i class='bx bx-share-alt nav-icon'></i>
+                    <span class="nav-text">Share App</span>
+                </button>
+                <a href="#" class="nav-link">
+                    <i class='bx bxs-cog nav-icon'></i>
+                    <span class="nav-text">Settings</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Topbar (Same as other pages, omitted search for simplicity) -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="menu-toggle" id="openSidebar"><i class='bx bx-menu'></i></button>
+                </div>
+                
+                <div class="topbar-right">
+                    <button class="icon-btn" aria-label="Notifications">
+                        <i class='bx bxs-bell'></i>
+                        <span class="badge">3</span>
+                    </button>
+                    <div style="display: flex; gap: 1rem; align-items: center;">
+                        <div class="user-profile" style="padding: 0.25rem;">
+                            <div class="user-info" style="text-align: right;">
+                                <span class="user-name" style="font-size: 0.75rem;">Iilyas Pappo</span>
+                                <span class="user-role" style="font-size: 0.65rem;">Add. Manager (0302-4849842)</span>
+                            </div>
+                        </div>
+                        <div class="user-profile" style="padding: 0.25rem;">
+                            <div class="user-info" style="text-align: right;">
+                                <span class="user-name" style="font-size: 0.75rem;">Muhammad Ali</span>
+                                <span class="user-role" style="font-size: 0.65rem;">Waiter Head</span>
+                            </div>
+                        </div>
+                        <div class="user-profile" style="border-left: 1px solid var(--border-color); padding-left: 1rem;">
+                            <div class="avatar">
+                                <img src="https://ui-avatars.com/api/?name=Ahmad+Dilshad&background=d97706&color=fff" alt="Manager Avatar">
+                            </div>
+                            <div class="user-info">
+                                <span class="user-name">Ahmad Dilshad</span>
+                                <span class="user-role">Manager (0300-8439706)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Halls & Facilities</h1>
+                        <p class="page-subtitle">Manage venues, pricing, and maintenance statuses.</p>
+                    </div>
+                </div>
+
+                <!-- Halls Grid -->
+                <div class="halls-grid">
+                    <!-- Hall 1 -->
+                    <div class="hall-card">
+                        <div class="hall-img-wrapper" style="background: linear-gradient(135deg, #1e293b, #0f172a);">
+                            <span class="hall-status">Available</span>
+                            <i class='bx bxs-building'></i>
+                        </div>
+                        <div class="hall-content">
+                            <h3 class="hall-title">Upper Floor</h3>
+                            <div class="hall-features">
+                                <span class="feature-tag"><i class='bx bx-music'></i> Sound System</span>
+                                <span class="feature-tag"><i class='bx bx-car'></i> VIP Parking</span>
+                            </div>
+                            <p style="color: var(--clr-text-muted); font-size: 0.875rem; margin-bottom: 1rem;">
+                                Our upper-level open hall, spacious and undivided, perfect for large continuous gatherings.
+                            </p>
+                            <div class="hall-footer">
+                                <span class="capacity-info"><i class='bx bx-group'></i> Up to 750</span>
+                                <button class="btn btn-text">Edit</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hall 2 -->
+                    <div class="hall-card">
+                        <div class="hall-img-wrapper" style="background: linear-gradient(135deg, #334155, #1e293b);">
+                            <span class="hall-status">Available</span>
+                            <i class='bx bxs-store-alt'></i>
+                        </div>
+                        <div class="hall-content">
+                            <h3 class="hall-title">Lower Floor</h3>
+                            <div class="hall-features">
+                                <span class="feature-tag"><i class='bx bx-restaurant'></i> Buffet Area</span>
+                                <span class="feature-tag"><i class='bx bx-car'></i> Parking Access</span>
+                            </div>
+                            <p style="color: var(--clr-text-muted); font-size: 0.875rem; margin-bottom: 1rem;">
+                                Ground level open hall providing easy access and an expansive undivided area for events.
+                            </p>
+                            <div class="hall-footer">
+                                <span class="capacity-info"><i class='bx bx-group'></i> Up to 750</span>
+                                <button class="btn btn-text">Edit</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Floating Calculator -->
+    <div class="calculator-modal" id="calculatorModal">
+        <div class="calc-header">
+            <span>Quick Calculator</span>
+            <button id="closeCalcBtn"><i class='bx bx-x'></i></button>
+        </div>
+        <div class="calc-display" id="calcDisplay">0</div>
+        <div class="calc-keys">
+            <button class="clear-btn" onclick="calcAction('C')">C</button>
+            <button class="operator" onclick="calcAction('/')">/</button>
+            <button class="operator" onclick="calcAction('*')">*</button>
+            <button class="operator" onclick="calcAction('-')">-</button>
+            
+            <button onclick="calcAction('7')">7</button>
+            <button onclick="calcAction('8')">8</button>
+            <button onclick="calcAction('9')">9</button>
+            <button class="operator" onclick="calcAction('+')" style="grid-row: span 2;">+</button>
+            
+            <button onclick="calcAction('4')">4</button>
+            <button onclick="calcAction('5')">5</button>
+            <button onclick="calcAction('6')">6</button>
+            
+            <button onclick="calcAction('1')">1</button>
+            <button onclick="calcAction('2')">2</button>
+            <button onclick="calcAction('3')">3</button>
+            <button class="equals" onclick="calcAction('=')" style="grid-row: span 2;">=</button>
+            
+            <button onclick="calcAction('0')" style="grid-column: span 2;">0</button>
+            <button onclick="calcAction('.')">.</button>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

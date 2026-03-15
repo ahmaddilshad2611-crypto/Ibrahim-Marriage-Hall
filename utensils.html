@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Utensils Rent - Ibrahim Marriage Hall Management</title>
+    <meta name="description" content="Manage utensil rentals">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <style>
+        .utensils-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .utensil-card {
+            background-color: var(--clr-bg-card);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: transform var(--transition-normal);
+        }
+        
+        .utensil-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .utensil-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: var(--radius-md);
+            background-color: var(--clr-bg-app);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--clr-primary);
+        }
+        
+        .utensil-info h4 {
+            margin-bottom: 0.25rem;
+            color: var(--clr-text-main);
+        }
+        
+        .utensil-info p {
+            color: var(--clr-text-muted);
+            font-size: 0.875rem;
+        }
+        
+        .utensil-fare {
+            font-weight: 600;
+            color: var(--clr-success);
+            margin-top: 0.25rem;
+        }
+
+        .status-rented {
+            background-color: rgba(217, 119, 6, 0.15);
+            color: #d97706; /* Warning/Amber color */
+        }
+        
+        .status-returned {
+            background-color: rgba(16, 185, 129, 0.15);
+            color: #10b981; /* Success/Green color */
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon"><i class='bx bxs-castle'></i></div>
+                <h2 class="logo-text">Ibrahim<br><span>Marriage Hall</span><br><span style="font-size: 0.65rem; display:block; margin-top:0.25rem; font-weight:normal; letter-spacing: 0.5px;">Owner: Dilshad Hussain<br>Ph: 0300-8486866</span></h2>
+                <button class="menu-toggle d-mobile" id="closeSidebar"><i class='bx bx-x'></i></button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">
+                            <i class='bx bxs-dashboard nav-icon'></i>
+                            <span class="nav-text">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="bookings.html" class="nav-link">
+                            <i class='bx bxs-calendar-event nav-icon'></i>
+                            <span class="nav-text">Bookings</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="halls.html" class="nav-link">
+                            <i class='bx bxs-building-house nav-icon'></i>
+                            <span class="nav-text">Halls & Rooms</span>
+                        </a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="utensils.html" class="nav-link">
+                            <i class='bx bxs-dish nav-icon'></i>
+                            <span class="nav-text">Utensils Rent</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="khata.html" class="nav-link">
+                            <i class='bx bx-book-bookmark nav-icon'></i>
+                            <span class="nav-text">Digital Khata</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class='bx bxs-group nav-icon'></i>
+                            <span class="nav-text">Customers</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class='bx bxs-report nav-icon'></i>
+                            <span class="nav-text">Reports</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <button type="button" class="nav-link" id="openCalculatorBtn" style="border:none; cursor:pointer; width:100%; text-align:left; background:transparent;">
+                    <i class='bx bx-calculator nav-icon'></i>
+                    <span class="nav-text">Calculator</span>
+                </button>
+                <button type="button" class="nav-link" onclick="shareApp()" style="border:none; cursor:pointer; width:100%; text-align:left; background:transparent;">
+                    <i class='bx bx-share-alt nav-icon'></i>
+                    <span class="nav-text">Share App</span>
+                </button>
+                <a href="#" class="nav-link">
+                    <i class='bx bxs-cog nav-icon'></i>
+                    <span class="nav-text">Settings</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="menu-toggle" id="openSidebar"><i class='bx bx-menu'></i></button>
+                    <div class="search-bar">
+                        <i class='bx bx-search'></i>
+                        <input type="text" id="searchInput" placeholder="Search rentals by customer...">
+                    </div>
+                </div>
+                
+                <div class="topbar-right">
+                    <div style="display: flex; gap: 1rem; align-items: center;">
+                        <div class="user-profile" style="padding: 0.25rem;">
+                            <div class="user-info" style="text-align: right;">
+                                <span class="user-name" style="font-size: 0.75rem;">Iilyas Pappo</span>
+                                <span class="user-role" style="font-size: 0.65rem;">Add. Manager (0302-4849842)</span>
+                            </div>
+                        </div>
+                        <div class="user-profile" style="padding: 0.25rem;">
+                            <div class="user-info" style="text-align: right;">
+                                <span class="user-name" style="font-size: 0.75rem;">Muhammad Ali</span>
+                                <span class="user-role" style="font-size: 0.65rem;">Waiter Head</span>
+                            </div>
+                        </div>
+                        <div class="user-profile" style="border-left: 1px solid var(--border-color); padding-left: 1rem;">
+                            <div class="avatar">
+                                <img src="https://ui-avatars.com/api/?name=Ahmad+Dilshad&background=d97706&color=fff" alt="Manager Avatar">
+                            </div>
+                            <div class="user-info">
+                                <span class="user-name">Ahmad Dilshad</span>
+                                <span class="user-role">Manager (0300-8439706)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Utensils Rent</h1>
+                        <p class="page-subtitle">Manage inventory and customer rentals completely post-program.</p>
+                    </div>
+                    <button class="btn btn-primary" id="newRentalBtn">
+                        <i class='bx bx-plus'></i> New Rental
+                    </button>
+                </div>
+
+                <!-- Inventory Section -->
+                <h2 class="card-title" style="margin-bottom: 1rem;">Available Inventory & Fares</h2>
+                <div class="utensils-grid" id="inventoryList">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Active Rentals Table -->
+                <div class="card full-height-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Rental Records</h2>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Rental ID</th>
+                                        <th>Customer Name</th>
+                                        <th>Items Rented</th>
+                                        <th>Date</th>
+                                        <th>Total Fare</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="rentalsList">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div id="emptyRentalsState" class="empty-state d-none">
+                            <div class="empty-icon bg-gold-light">
+                                <i class='bx bx-dish'></i>
+                            </div>
+                            <h3>No rentals found</h3>
+                            <p>There are currently no active rental records.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- New Rental Modal -->
+    <div class="modal-overlay" id="rentalModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">New Utensil Rental</h2>
+                <button class="icon-btn close-modal" id="closeRentalModalBtn"><i class='bx bx-x'></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="rentalForm" class="form-grid">
+                    <div class="form-group row-full">
+                        <h3 class="form-section-title">Customer Details</h3>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="rentalCustomerName">Full Name</label>
+                        <input type="text" id="rentalCustomerName" class="form-control" required placeholder="e.g. Jamil ur Rehman">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="rentalCustomerPhone">Phone Number</label>
+                        <input type="tel" id="rentalCustomerPhone" class="form-control" required placeholder="0300 1234567">
+                    </div>
+
+                    <div class="form-group row-full mt-2">
+                        <h3 class="form-section-title">Rental Detail</h3>
+                    </div>
+
+                    <div class="form-group row-full">
+                        <label for="rentalItems">Items Rented (with quantity)</label>
+                        <textarea id="rentalItems" class="form-control" rows="3" required placeholder="e.g. 2 Large Degs, 100 Plates, 100 Spoons, 5 Tables"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rentalDate">Rental Date</label>
+                        <input type="date" id="rentalDate" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="rentalFare">Total Fare (Rs.)</label>
+                        <input type="number" id="rentalFare" class="form-control" required placeholder="e.g. 5000">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rentalStatus">Status</label>
+                        <select id="rentalStatus" class="form-select" required>
+                            <option value="rented">Rented (Out)</option>
+                            <option value="returned">Returned</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-text" id="cancelRentalBtn">Cancel</button>
+                <button type="submit" form="rentalForm" class="btn btn-primary" id="saveRentalBtn">Save Rental</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Calculator -->
+    <div class="calculator-modal" id="calculatorModal">
+        <div class="calc-header">
+            <span>Quick Calculator</span>
+            <button id="closeCalcBtn"><i class='bx bx-x'></i></button>
+        </div>
+        <div class="calc-display" id="calcDisplay">0</div>
+        <div class="calc-keys">
+            <button class="clear-btn" onclick="calcAction('C')">C</button>
+            <button class="operator" onclick="calcAction('/')">/</button>
+            <button class="operator" onclick="calcAction('*')">*</button>
+            <button class="operator" onclick="calcAction('-')">-</button>
+            
+            <button onclick="calcAction('7')">7</button>
+            <button onclick="calcAction('8')">8</button>
+            <button onclick="calcAction('9')">9</button>
+            <button class="operator" onclick="calcAction('+')" style="grid-row: span 2;">+</button>
+            
+            <button onclick="calcAction('4')">4</button>
+            <button onclick="calcAction('5')">5</button>
+            <button onclick="calcAction('6')">6</button>
+            
+            <button onclick="calcAction('1')">1</button>
+            <button onclick="calcAction('2')">2</button>
+            <button onclick="calcAction('3')">3</button>
+            <button class="equals" onclick="calcAction('=')" style="grid-row: span 2;">=</button>
+            
+            <button onclick="calcAction('0')" style="grid-column: span 2;">0</button>
+            <button onclick="calcAction('.')">.</button>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/app.js"></script>
+    <script src="js/utensils.js"></script>
+</body>
+</html>

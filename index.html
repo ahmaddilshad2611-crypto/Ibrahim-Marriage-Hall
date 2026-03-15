@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Ibrahim Marriage Hall Management</title>
+    <meta name="description" content="Management Dashboard for Ibrahim Marriage Hall">
+    
+    <!-- Google Fonts: Outfit for a premium, modern look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Boxicons for icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon"><i class='bx bxs-castle'></i></div>
+                <h2 class="logo-text">Ibrahim<br><span>Marriage Hall</span><br><span style="font-size: 0.65rem; display:block; margin-top:0.25rem; font-weight:normal; letter-spacing: 0.5px;">Owner: Dilshad Hussain<br>Ph: 0300-8486866</span></h2>
+                <button class="menu-toggle d-mobile" id="closeSidebar"><i class='bx bx-x'></i></button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item active">
+                        <a href="index.html" class="nav-link">
+                            <i class='bx bxs-dashboard nav-icon'></i>
+                            <span class="nav-text">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="bookings.html" class="nav-link">
+                            <i class='bx bxs-calendar-event nav-icon'></i>
+                            <span class="nav-text">Bookings</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="halls.html" class="nav-link">
+                            <i class='bx bxs-building-house nav-icon'></i>
+                            <span class="nav-text">Halls & Rooms</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="utensils.html" class="nav-link">
+                            <i class='bx bxs-dish nav-icon'></i>
+                            <span class="nav-text">Utensils Rent</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="khata.html" class="nav-link">
+                            <i class='bx bx-book-bookmark nav-icon'></i>
+                            <span class="nav-text">Digital Khata</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class='bx bxs-group nav-icon'></i>
+                            <span class="nav-text">Customers</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class='bx bxs-report nav-icon'></i>
+                            <span class="nav-text">Reports</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <button type="button" class="nav-link" id="openCalculatorBtn" style="border:none; cursor:pointer; width:100%; text-align:left; background:transparent;">
+                    <i class='bx bx-calculator nav-icon'></i>
+                    <span class="nav-text">Calculator</span>
+                </button>
+                <button type="button" class="nav-link" onclick="shareApp()" style="border:none; cursor:pointer; width:100%; text-align:left; background:transparent;">
+                    <i class='bx bx-share-alt nav-icon'></i>
+                    <span class="nav-text">Share App</span>
+                </button>
+                <a href="#" class="nav-link">
+                    <i class='bx bxs-cog nav-icon'></i>
+                    <span class="nav-text">Settings</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="menu-toggle" id="openSidebar"><i class='bx bx-menu'></i></button>
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <div class="logo-icon sm" style="width: 32px; height: 32px; font-size: 1.25rem;"><i class='bx bxs-castle'></i></div>
+                        <h2 class="logo-text d-mobile" style="font-size: 1rem;">Ibrahim <span>Halls</span></h2>
+                    </div>
+                </div>
+                
+                <div class="topbar-right">
+                    <div class="search-bar">
+                        <i class='bx bx-search'></i>
+                        <input type="text" placeholder="Search bookings, customers...">
+                    </div>
+                    <button class="icon-btn" aria-label="Notifications">
+                        <i class='bx bxs-bell'></i>
+                        <span class="badge">3</span>
+                    </button>
+                    <div style="display: flex; gap: 1rem; align-items: center;">
+                        <div class="user-profile" style="padding: 0.25rem;">
+                            <div class="user-info" style="text-align: right;">
+                                <span class="user-name" style="font-size: 0.75rem;">Iilyas Pappo</span>
+                                <span class="user-role" style="font-size: 0.65rem;">Add. Manager (0302-4849842)</span>
+                            </div>
+                        </div>
+                        <div class="user-profile" style="padding: 0.25rem;">
+                            <div class="user-info" style="text-align: right;">
+                                <span class="user-name" style="font-size: 0.75rem;">Muhammad Ali</span>
+                                <span class="user-role" style="font-size: 0.65rem;">Waiter Head</span>
+                            </div>
+                        </div>
+                        <div class="user-profile" style="border-left: 1px solid var(--border-color); padding-left: 1rem;">
+                            <div class="avatar">
+                                <img src="https://ui-avatars.com/api/?name=Ahmad+Dilshad&background=d97706&color=fff" alt="Manager Avatar">
+                            </div>
+                            <div class="user-info">
+                                <span class="user-name">Ahmad Dilshad</span>
+                                <span class="user-role">Manager (0300-8439706)</span>
+                            </div>
+                            <i class='bx bx-chevron-down'></i>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="content-wrapper">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Overview</h1>
+                        <p class="page-subtitle">Welcome back, here's what's happening today.</p>
+                    </div>
+                    <button class="btn btn-primary" id="newBookingBtn">
+                        <i class='bx bx-plus'></i> New Booking
+                    </button>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon bg-blue">
+                            <i class='bx bxs-calendar-check'></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3 class="stat-value" id="statUpcoming">12</h3>
+                            <p class="stat-label">Upcoming Events (This Month)</p>
+                        </div>
+                        <div class="stat-trend positive">
+                            <i class='bx bx-trending-up'></i> +15%
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon bg-gold">
+                            <i class='bx bxs-wallet'></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3 class="stat-value" id="statRevenue">Rs. 850k</h3>
+                            <p class="stat-label">Monthly Revenue</p>
+                        </div>
+                        <div class="stat-trend positive">
+                            <i class='bx bx-trending-up'></i> +5%
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon bg-green">
+                            <i class='bx bxs-check-circle'></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3 class="stat-value" id="statToday">5</h3>
+                            <p class="stat-label">Events Today</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon bg-purple">
+                            <i class='bx bxs-group'></i>
+                        </div>
+                        <div class="stat-details">
+                            <h3 class="stat-value" id="statCustomers">342</h3>
+                            <p class="stat-label">Total Customers</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Grid Section -->
+                <div class="dashboard-grid">
+                    <!-- Recent Bookings Table -->
+                    <div class="card col-span-2">
+                        <div class="card-header">
+                            <h2 class="card-title">Recent Bookings</h2>
+                            <a href="bookings.html" class="btn btn-text">View All</a>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Client Name</th>
+                                            <th>Event Type</th>
+                                            <th>Hall</th>
+                                            <th>Date</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recentBookingsList">
+                                        <!-- Will be populated by JS -->
+                                        <tr>
+                                            <td>
+                                                <div class="client-info">
+                                                    <div class="avatar sm"><img src="https://ui-avatars.com/api/?name=AH" alt=""></div>
+                                                    <span>Ali Hassan</span>
+                                                </div>
+                                            </td>
+                                            <td>Wedding Reception</td>
+                                            <td>Upper Floor</td>
+                                            <td>Oct 24, 2026</td>
+                                            <td><span class="status-badge status-confirmed">Confirmed</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="client-info">
+                                                    <div class="avatar sm"><img src="https://ui-avatars.com/api/?name=FM" alt=""></div>
+                                                    <span>Fatima Malik</span>
+                                                </div>
+                                            </td>
+                                            <td>Mehndi</td>
+                                            <td>Lower Floor</td>
+                                            <td>Oct 26, 2026</td>
+                                            <td><span class="status-badge status-pending">Pending</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="client-info">
+                                                    <div class="avatar sm"><img src="https://ui-avatars.com/api/?name=UK" alt=""></div>
+                                                    <span>Usman Khan</span>
+                                                </div>
+                                            </td>
+                                            <td>Corporate Event</td>
+                                            <td>Upper Floor</td>
+                                            <td>Nov 02, 2026</td>
+                                            <td><span class="status-badge status-confirmed">Confirmed</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Upcoming Events / Calendar Widget -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Happening Soon</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="timeline" id="upcomingTimeline">
+                                <!-- Populated dynamically by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Floating Calculator -->
+    <div class="calculator-modal" id="calculatorModal">
+        <div class="calc-header">
+            <span>Quick Calculator</span>
+            <button id="closeCalcBtn"><i class='bx bx-x'></i></button>
+        </div>
+        <div class="calc-display" id="calcDisplay">0</div>
+        <div class="calc-keys">
+            <button class="clear-btn" onclick="calcAction('C')">C</button>
+            <button class="operator" onclick="calcAction('/')">/</button>
+            <button class="operator" onclick="calcAction('*')">*</button>
+            <button class="operator" onclick="calcAction('-')">-</button>
+            
+            <button onclick="calcAction('7')">7</button>
+            <button onclick="calcAction('8')">8</button>
+            <button onclick="calcAction('9')">9</button>
+            <button class="operator" onclick="calcAction('+')" style="grid-row: span 2;">+</button>
+            
+            <button onclick="calcAction('4')">4</button>
+            <button onclick="calcAction('5')">5</button>
+            <button onclick="calcAction('6')">6</button>
+            
+            <button onclick="calcAction('1')">1</button>
+            <button onclick="calcAction('2')">2</button>
+            <button onclick="calcAction('3')">3</button>
+            <button class="equals" onclick="calcAction('=')" style="grid-row: span 2;">=</button>
+            
+            <button onclick="calcAction('0')" style="grid-column: span 2;">0</button>
+            <button onclick="calcAction('.')">.</button>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
